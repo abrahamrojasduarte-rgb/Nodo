@@ -7,4 +7,6 @@ add_executable(Clase15_01_26 main.cpp
         Nodo.cpp
         Nodo.h
         Lista.cpp
-        Lista.h)
+        Lista.h
+        Busqueda.cpp
+        Busqueda.h)

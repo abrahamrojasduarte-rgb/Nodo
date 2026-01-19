@@ -43,10 +43,15 @@ void Lista::agregarFinal(int valor) {
 bool Lista::eliminaInicio() {
     if (primero == nullptr) {
         return false;
-        ultimo = nullptr;
     }
+
     Nodo* temp = primero;
     primero = primero->getSiguiente();
+
+    if (primero == nullptr) {// la lista quedó vacía
+        ultimo = nullptr;
+    }
+
     delete temp;
     cantidad--;
     return true;
@@ -57,4 +62,16 @@ bool Lista::eliminaFinal() {
 }
 
 string Lista::toString() {
+    stringstream ss;
+    Nodo* actual = primero;
+
+    while (actual != nullptr) {
+        ss << actual->getDato();
+        if (actual->getSiguiente() != nullptr) {
+            ss << " -> ";
+        }
+        actual = actual->getSiguiente();
+    }
+
+    return ss.str();
 }
