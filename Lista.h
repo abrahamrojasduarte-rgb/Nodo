@@ -3,6 +3,7 @@
 //
 #include <iostream>
 #include "Nodo.h"
+#include "sstream"
 using namespace std;
 
 #ifndef CLASE15_01_26_LISTA_H
@@ -24,6 +25,16 @@ public:
     bool eliminaInicio();
     bool eliminaFinal();
     string toString();
+
+    int obtenerPrimero();
+    int obtenerUltimo();
+    int sumarElementos();
+    double promedio();
+    int encontrarMaximo();
+    int encontrarMinimo();
+
+    Nodo* getPrimero();
+    Nodo* getUltimo();
 };
 
 

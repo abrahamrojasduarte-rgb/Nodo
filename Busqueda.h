@@ -5,8 +5,8 @@
 #ifndef CLASE15_01_26_BUSQUEDA_H
 #define CLASE15_01_26_BUSQUEDA_H
 
-
-class Busqueda {
+#include "Lista.h"
+class Busqueda : public Lista {
     public:
     bool buscar(int valor);
     int contarApariciones(int valor);

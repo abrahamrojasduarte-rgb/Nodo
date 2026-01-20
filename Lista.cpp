@@ -66,7 +66,7 @@ string Lista::toString() {
     Nodo* actual = primero;
 
     while (actual != nullptr) {
-        ss << actual->getDato();
+        ss << actual->getValor();
         if (actual->getSiguiente() != nullptr) {
             ss << " -> ";
         }
@@ -74,4 +74,71 @@ string Lista::toString() {
     }
 
     return ss.str();
+}
+
+int Lista::obtenerPrimero() {
+    if (primero != nullptr) {
+        return primero->getValor();
+    }else {
+        return -1;
+    }
+}
+
+int Lista::obtenerUltimo() {
+    if (ultimo != nullptr) {
+        return ultimo->getValor();
+    }else {
+        return -1;
+    }
+}
+
+int Lista::sumarElementos() {
+    int suma = 0;
+    Nodo* actual = primero;
+    while (actual != nullptr) {
+        suma += actual->getValor();
+        actual = actual->getSiguiente();
+    }
+    return suma;
+}
+
+double Lista::promedio() {
+    return (double)sumarElementos() / cantidad;
+}
+
+int Lista::encontrarMaximo() {
+    if (primero == nullptr) {
+        return -1;
+    }
+    int MAX = primero->getValor();
+    Nodo* actual = primero;
+
+    while (actual != nullptr) {
+        if (actual->getValor() > MAX) {
+            MAX = actual->getValor();
+        }
+        actual = actual->getSiguiente();
+    }
+    return MAX;
+}
+
+int Lista::encontrarMinimo() {
+    if (primero == nullptr) {
+        return -1;
+    }
+    int MIN = primero->getValor();
+    Nodo* actual = primero;
+    while (actual != nullptr) {
+        if (actual->getValor() < MIN) {
+            MIN = actual->getValor();
+        }
+        actual = actual->getSiguiente();
+    }
+}
+
+Nodo* Lista::getPrimero() {
+    return primero;
+}
+Nodo* Lista::getUltimo() {
+    return ultimo;
 }
