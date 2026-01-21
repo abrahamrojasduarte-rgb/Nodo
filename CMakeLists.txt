@@ -13,4 +13,6 @@ add_executable(Clase15_01_26 main.cpp
         Pila.cpp
         Pila.h
         Cola.cpp
-        Cola.h)
+        Cola.h
+        Duplicado.cpp
+        Duplicado.h)
