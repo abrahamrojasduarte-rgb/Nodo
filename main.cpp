@@ -1,15 +1,15 @@
 #include <iostream>
-
-// ultimo, el siguiente apunta a nulo
-#include "Nodo.h"
-#include "lista.h"
+#include "Lista.h"
+#include "Busqueda.h"
+#include "Pila.h"
+#include "Cola.h"
 
 using namespace std;
 
 int main() {
 Lista miLista;
 
-cout << "=== Pruebas de Lista ===" << endl << endl;
+/*cout << "=== Pruebas de Lista ===" << endl << endl;
 
 // Prueba 1: Verificar lista vacía inicial
 cout << "1. Verificando lista vacía inicial" << endl;
@@ -77,6 +77,70 @@ cout << "¿Está vacía? " << (listaSola2.vacia() ? "Sí" : "No") << endl;
 cout << "Esperado: Cantidad: 1, Vacía: No" << endl << endl;
 
 cout << "=== Todas las pruebas completadas ===" << endl;
+*/
 
-return 0;
+ Lista l;
+    cout << "Lista vacia: " << l.vacia() << endl;
+
+    l.agregarInicio(10);
+    l.agregarFinal(20);
+    l.agregarInicio(5);
+    l.agregarFinal(30);
+
+    cout << "Lista: " << l.toString() << endl;
+    cout << "Cantidad: " << l.getCan() << endl;
+    cout << "Primer elemento: " << l.obtenerPrimero() << endl;
+    cout << "Ultimo elemento: " << l.obtenerUltimo() << endl;
+    cout << "Sumar elementos: " << l.sumarElementos() << endl;
+    cout << "Promedio: " << l.promedio() << endl;
+    cout << "Maximo: " << l.encontrarMaximo() << endl;
+    cout << "Minimo: " << l.encontrarMinimo() << endl;
+
+    l.eliminaInicio();
+    l.eliminaFinal();
+    cout << "Lista luego de eliminar inicio y final: " << l.toString() << endl;
+
+    Busqueda b;
+    b.agregarFinal(7);
+    b.agregarFinal(3);
+    b.agregarFinal(7);
+    b.agregarFinal(5);
+    b.agregarFinal(7);
+
+    cout << "Busqueda lista: " << b.toString() << endl;
+    cout << "Buscar 5: " << b.buscar(5) << endl;
+    cout << "Buscar 100: " << b.buscar(100) << endl;
+    cout << "Apariciones de 7: " << b.contarApariciones(7) << endl;
+    cout << "Posicion de 3: " << b.obtenerPosicion(3) << endl;
+
+    b.eliminarPorValor(7);
+    cout << "Eliminar una ocurrencia de 7: " << b.toString() << endl;
+
+    cout << "Eliminar todas las ocurrencias de 7: "
+         << b.eliminarTodasLasOcurrencias(7) << endl;
+    cout << "Lista resultante: " << b.toString() << endl;
+
+    Pila p;
+    p.push(1);
+    p.push(2);
+    p.push(3);
+
+    cout << "Top de la pila: " << p.top() << endl;
+    cout << "Pop de la pila: " << p.pop() << endl;
+    cout << "Pop de la pila: " << p.pop() << endl;
+    cout << "Tamano de la pila: " << p.tamano() << endl;
+    cout << "Pila vacia: " << p.estaVacia() << endl;
+
+    Cola c;
+    c.encolar(100);
+    c.encolar(200);
+    c.encolar(300);
+
+    cout << "Frente de la cola: " << c.frente() << endl;
+    cout << "Desencolar: " << c.desencolar() << endl;
+    cout << "Desencolar: " << c.desencolar() << endl;
+    cout << "Tamano de la cola: " << c.tamano() << endl;
+    cout << "Cola vacia: " << c.estaVacia() << endl;
+
+    return 0;
 }
