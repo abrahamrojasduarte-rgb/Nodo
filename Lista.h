@@ -35,6 +35,7 @@ public:
 
     Nodo* getPrimero();
     Nodo* getUltimo();
+    void decrecerCantidad();
 };
 
 

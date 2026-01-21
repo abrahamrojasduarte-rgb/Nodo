@@ -172,3 +172,6 @@ Nodo* Lista::getPrimero() {
 Nodo* Lista::getUltimo() {
     return ultimo;
 }
+void Lista::decrecerCantidad() {
+    cantidad--;
+}

@@ -66,6 +66,7 @@ bool Busqueda::eliminarPorValor(int valor) {
                 Nodo* borrar = aux->getSiguiente();
                 aux->setSiguiente(borrar->getSiguiente());
                 delete borrar;
+                decrecerCantidad();
             }
 
             return true;

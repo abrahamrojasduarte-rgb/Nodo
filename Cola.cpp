@@ -46,6 +46,7 @@ int Cola::desencolar() {
     if (primero == nullptr) {
         ultimo = nullptr;
     }
+    return valor;
 }
 
 int Cola::frente() {
