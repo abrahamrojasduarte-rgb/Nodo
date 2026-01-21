@@ -3,7 +3,7 @@
 //
 #include <iostream>
 #include "Nodo.h"
-#include "sstream"
+#include <sstream>
 using namespace std;
 
 #ifndef CLASE15_01_26_LISTA_H
