@@ -9,4 +9,8 @@ add_executable(Clase15_01_26 main.cpp
         Lista.cpp
         Lista.h
         Busqueda.cpp
-        Busqueda.h)
+        Busqueda.h
+        Pila.cpp
+        Pila.h
+        Cola.cpp
+        Cola.h)
