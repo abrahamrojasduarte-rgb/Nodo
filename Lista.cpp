@@ -11,6 +11,15 @@ Lista::Lista() {
 }
 
 Lista::~Lista() {
+    Nodo* aux = primero;
+    while (aux != nullptr) {
+        Nodo* temp = aux;
+        aux = aux->getSiguiente();
+        delete temp;
+    }
+    primero = nullptr;
+    ultimo = nullptr;
+    cantidad = 0;
 }
 
 bool Lista::vacia() {

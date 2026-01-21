@@ -9,6 +9,7 @@
 class Pila {
     private:
     Nodo* primero;
+    Nodo* ultimo;
     int cantidad;
     public:
     Pila();
