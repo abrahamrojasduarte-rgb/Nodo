@@ -38,14 +38,14 @@ int Pila::top() {
 int Pila::pop() {
     if (estaVacia()) {
         return -1;
-    }else {
-        Nodo* aux = primero;
-        int valor = aux->getValor();
-        primero = primero->getSiguiente();
-        delete aux;
-        cantidad--;
-        return valor;
     }
+    Nodo* aux = primero;
+    int valor = aux->getValor();
+    primero = primero->getSiguiente();
+    delete aux;
+    cantidad--;
+    return valor;
+
 }
 
 int Pila::estaVacia() {

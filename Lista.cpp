@@ -67,7 +67,24 @@ bool Lista::eliminaInicio() {
 }
 
 bool Lista::eliminaFinal() {
+    if (cantidad == 0) {
+        return false;
+    }
 
+    if (cantidad == 1) {
+        return eliminaInicio();
+    }
+
+    Nodo* aux = primero;
+    while (aux->getSiguiente() != ultimo) {
+        aux = aux->getSiguiente();
+    }
+
+    delete ultimo;
+    ultimo = aux;
+    ultimo->setSiguiente(nullptr);
+    cantidad--;
+    return true;
 }
 
 string Lista::toString() {
@@ -112,6 +129,9 @@ int Lista::sumarElementos() {
 }
 
 double Lista::promedio() {
+    if (cantidad==0) {
+        return 0.0;
+    }
     return (double)sumarElementos() / cantidad;
 }
 
@@ -143,6 +163,7 @@ int Lista::encontrarMinimo() {
         }
         actual = actual->getSiguiente();
     }
+    return MIN;
 }
 
 Nodo* Lista::getPrimero() {

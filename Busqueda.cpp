@@ -7,7 +7,7 @@
 #include "Nodo.h"
 
 bool Busqueda::buscar(int valor) {
-    bool s;
+    bool s = false;
     Nodo* aux = getPrimero();
     while (aux != NULL) {
         if (aux->getValor() == valor) {
@@ -35,10 +35,10 @@ int Busqueda::obtenerPosicion(int valor) {
     Nodo* aux = getPrimero();
     int pos = 0;
     while (aux != NULL) {
-        pos++;
         if (aux->getValor() == valor) {
             return pos;
         }
+        pos++;
         aux = aux->getSiguiente();
     }
     return -1;
@@ -77,7 +77,7 @@ bool Busqueda::eliminarPorValor(int valor) {
     return false;
 }
 
-int Busqueda::eliminarTodasLasOcurrencias(int valor) {\
+int Busqueda::eliminarTodasLasOcurrencias(int valor) {
     int contador = 0;
     while (eliminarPorValor(valor)) {
         contador++;
